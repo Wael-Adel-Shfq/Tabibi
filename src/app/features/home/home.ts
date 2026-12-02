@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { IonContent, IonIcon } from '@ionic/angular';
+import { IonContent, IonIcon, IonRefresher, IonRefresherContent } from '@ionic/angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { addIcons } from 'ionicons';
 import {
@@ -25,6 +25,7 @@ import { DoctorsService } from '../doctors/doctors.service';
 import { HealthTipsService } from '../health-tips/health-tips.service';
 import { DirectoryFilterStore } from '../locations/location-filter.store';
 import { LocationsService } from '../locations/locations.service';
+import { DoctorHomeCard } from '../doctors/doctor-home-card/doctor-home-card';
 
 interface Category {
   label: string;
@@ -34,7 +35,7 @@ interface Category {
 
 @Component({
   selector: 'app-home',
-  imports: [
+  imports: [IonRefresherContent, IonRefresher, 
     IonContent,
     IonIcon,
     RouterLink,
@@ -43,7 +44,7 @@ interface Category {
     DirectorySearch,
     AdSlot,
     AdPopup,
-    DoctorCard,
+    DoctorHomeCard,
     LoadingState,
     ErrorState,
     EmptyState,
@@ -60,10 +61,10 @@ export class Home {
   protected readonly language = inject(LanguageService);
 
   protected readonly categories: readonly Category[] = [
-    { label: 'categories.doctors', icon: 'medkit-outline', facilityType: null },
-    { label: 'categories.lab', icon: 'flask-outline', facilityType: 'lab' },
-    { label: 'categories.pharmacy', icon: 'medical-outline', facilityType: 'pharmacy' },
-    { label: 'categories.medical_center', icon: 'business-outline', facilityType: 'medical_center' },
+    { label: 'categories.doctors', icon: '🩺', facilityType: null },
+    { label: 'categories.lab', icon: '🔬', facilityType: 'lab' },
+    { label: 'categories.pharmacy', icon: '💊', facilityType: 'pharmacy' },
+    { label: 'categories.medical_center', icon: '🏥', facilityType: 'medical_center' },
   ];
 
   /** Today's "كل يوم معلومة" entry, managed in Admin → Daily tips. */
@@ -117,8 +118,25 @@ export class Home {
     }
   }
 
-  protected async loadRecent(): Promise<void> {
-    this.loading.set(true);
+  // protected async loadRecent(): Promise<void> {
+  //   this.loading.set(true);
+  //   this.failed.set(false);
+  //   try {
+  //     this.recent.set(await this.doctors.recent());
+  //   } catch {
+  //     this.failed.set(true);
+  //   } finally {
+  //     this.loading.set(false);
+  //   }
+  // }
+
+  protected async refresh(event: CustomEvent): Promise<void> {
+    await this.loadRecent(true);
+    (event.target as HTMLIonRefresherElement).complete();
+  }
+
+  protected async loadRecent(silent = false): Promise<void> {
+    if (!silent) this.loading.set(true);
     this.failed.set(false);
     try {
       this.recent.set(await this.doctors.recent());

@@ -1,6 +1,9 @@
 <app-public-header title="app.name" />
 
 <ion-content>
+    <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+      <ion-refresher-content />
+    </ion-refresher>
   <main>
     <section class="hero" aria-labelledby="home-title">
       <div class="mx-auto max-w-3xl px-4 pt-3 pb-6">
@@ -30,7 +33,8 @@
             <li>
               <button type="button" class="service" (click)="open(category)">
                 <span class="service-icon" aria-hidden="true">
-                  <ion-icon [name]="category.icon" />
+                  <!-- <ion-icon [name]="category.icon" /> -->
+                  <span class="i">{{category.icon}}</span>
                 </span>
                 <span class="service-label">{{ category.label | translate }}</span>
               </button>
@@ -93,10 +97,10 @@
         } @else if (recent().length === 0) {
           <app-empty-state message="doctors.none" />
         } @else {
-          <ul class="h-scroll">
-            @for (doctor of recent(); track doctor.id) {
-              <li class="recent-item"><app-doctor-card [doctor]="doctor" /></li>
-            }
+        <ul class="doctor-list">
+          @for (doctor of recent(); track doctor.id) {
+          <li><app-doctor-home-card [doctor]="doctor" /></li>
+          }
           </ul>
         }
       </section>
@@ -105,3 +109,4 @@
 </ion-content>
 
 <app-ad-popup placement="popup_home" />
+

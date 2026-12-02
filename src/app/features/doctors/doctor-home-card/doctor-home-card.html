@@ -1,0 +1,14 @@
+<article class="row card">
+   <div class="photo">
+      <app-listing-photo size="fill" [src]="photo()" kind="doctor" />
+   </div>
+
+   <div class="body">
+      <h3 class="name">
+         <a class="stretched" [routerLink]="['/doctors', doctor().id]">{{ doctor().full_name }}</a>
+      </h3>
+      <p class="place">{{ language.chain(place()) }}</p>
+   </div>
+   <!-- <span class="book" aria-hidden="true">{{ 'doctors.book' }}</span> -->
+
+</article>
