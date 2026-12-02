@@ -45,6 +45,7 @@ For example, Cairo → Southern Region → Helwan → Hadayek Helwan, or Minya �
 - Moving a location in the admin moves everything under it, including the records placed there.
 - Deactivating a location hides it and everything under it from visitors.
 - **Cairo and Giza take two steps** wherever doctors and facilities are filtered or added (public filters, the suggestion form, the admin doctor, facility and review forms, and the admin list filters): the governorate, then one "District / neighbourhood" list holding every place under it (districts, cities and areas; regions left out), with no third dropdown. Other governorates keep their levels. The list of two-step governorates is `TWO_LEVEL_GOVERNORATES` in `src/app/core/models/entities.ts`.
+- In the visitor filter, the "District / neighbourhood" dropdown can be used before choosing a governorate: it lists every place in the country with where it is, and picking one fills in the governorate. See [docs/locations-and-filters.md](docs/locations-and-filters.md).
 - Regions are only for organising Cairo in **Admin → Locations** and for ad targeting; the public pages leave them out of the location text.
 
 Adding places:
@@ -233,6 +234,10 @@ The home page shows one general health tip a day. Admins manage the tips in **Ad
 - The Arabic text is required (10–300 characters). The English text is optional; without it, the English site shows the Arabic text.
 - When no tip is active, the card is hidden.
 - Seven general starter tips are added by the migration; edit or replace them as you like.
+
+## More notes
+
+The [docs](docs/README.md) folder has design notes, a changelog of the November 2026 work, the searchable dropdown component, and the filter sheet fixes for Android and the web.
 
 ## Out of scope
 
