@@ -1,4 +1,14 @@
 {
+  "name": "Tabibi",
+  "short_name": "Tabibi",
+  "display": "standalone",
+  "scope": "./",
+  "start_url": "./",
+  "description": "دليل الأطباء والمعامل والصيدليات والمراكز الطبية",
+  "lang": "ar",
+  "dir": "rtl",
+  "theme_color": "#087f5b",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "../icons/icon-48.webp",
