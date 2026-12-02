@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { PageNotFound } from './features/page-not-found/page-not-found';
 
 export const routes: Routes = [
   {
@@ -40,5 +41,6 @@ export const routes: Routes = [
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
   },
-  { path: '**', redirectTo: 'home' },
+  // { path: '**', redirectTo: 'home' },
+  { path: '**', component: PageNotFound }
 ];
