@@ -10,7 +10,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { validateSubmission } from './validation.ts';
 
 const MAX_BODY_BYTES = 10_000;
-const MAX_PER_HOUR = 5;
+const MAX_PER_HOUR = 100;
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
