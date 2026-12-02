@@ -12,6 +12,14 @@ import { businessOutline, personOutline } from 'ionicons/icons';
   host: { '[class.large]': "size() === 'large'", '[class.fill]': "size() === 'fill'" },
 })
 export class ListingPhoto {
+
+
+  person = '👨‍⚕️';
+  business = '🏥';
+
+
+  // readonly isHome = input(true);
+
   readonly src = input<string | null>(null);
   /** Alt text; next to the name the photo is decorative, so this is usually ''. */
   readonly alt = input('');

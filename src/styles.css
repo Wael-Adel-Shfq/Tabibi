@@ -124,6 +124,7 @@ textarea.control {
   border: 1px solid #e3e9e6;
   border-radius: 1rem;
   box-shadow: 0 1px 3px rgb(15 23 42 / 0.06);
+  margin-bottom: 1rem;
 }
 
 /* Section heading with an optional "see more" link at the other end. */

@@ -1,13 +1,13 @@
 :host {
   display: block;
   flex: 0 0 auto;
-  width: 4rem;
-  height: 4rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 :host(.large) {
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 :host(.fill) {
@@ -23,11 +23,11 @@ img,
   justify-content: center;
   width: 100%;
   height: 100%;
-  border-radius: 0.875rem;
+  border-radius: 10px;
   object-fit: cover;
   background: #e6fcf5;
   color: #087f5b;
-  font-size: 1.75rem;
+  font-size: 20px;
 }
 
 :host(.large) .placeholder {
@@ -35,5 +35,11 @@ img,
 }
 
 :host(.fill) .placeholder {
-  font-size: 3.5rem;
+  font-size: 2rem;
+}
+
+
+.doctor-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
 }
